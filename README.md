@@ -264,25 +264,7 @@ The current QLoRA adapter is an explicit extension boundary. It checks dependenc
 - The HTML snapshot can be reviewed without the live app
 - CI runs both the Python suite and the hosted application build
 
-## Research status
-
-This is a complete working prototype and a base for paper-quality experiments. It is not evidence of broad scientific superiority.
-
-The next milestone is a registered multi-seed study across held-out proxy shifts. The project should be stopped or redesigned if it cannot beat ordinary multi-fidelity optimization and high-fidelity test-time search under the same expensive-evaluation budget.
-
-Known limitations:
-
-- The bootstrap calibrator is intentionally small
-- Most domains are simulated research tasks
-- The browser lab mirrors the synthetic controller but does not persist server state
-- The QLoRA path is an adapter boundary, not a trained model release
-- No claim should be generalized beyond logged high-fidelity evidence
-
-## Provenance
-
-This repository contains only the FidelityTTT implementation, project documentation, tests, and generated application assets. External source files and construction prompts are not redistributed.
 
 ## License
 
 MIT
-
