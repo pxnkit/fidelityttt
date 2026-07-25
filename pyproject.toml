@@ -1,0 +1,65 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "fidelityttt"
+version = "0.1.0"
+description = "Multi-fidelity test-time scientific discovery under biased proxies"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Pankit" }]
+keywords = [
+  "multi-fidelity optimization",
+  "scientific discovery",
+  "test-time learning",
+  "bayesian optimization",
+  "proxy alignment",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.1",
+  "pydantic>=2.5",
+  "PyYAML>=6.0.1",
+  "networkx>=3.2",
+  "plotly>=5.22",
+  "streamlit>=1.36",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "pytest-cov>=5.0",
+]
+gpu = [
+  "torch>=2.3",
+  "transformers>=4.43",
+  "peft>=0.12",
+]
+
+[project.scripts]
+fidelityttt = "fidelityttt.run:main"
+fidelityttt-evaluate = "fidelityttt.evaluate:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["fidelityttt"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.coverage.run]
+source = ["fidelityttt"]
+branch = true
+

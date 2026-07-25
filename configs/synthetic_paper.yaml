@@ -1,0 +1,34 @@
+seed: 101
+domain: synthetic
+steps: 360
+budget:
+  total_cost: 600
+  high_fidelity_evals: 36
+controller:
+  name: fidelityttt
+  lambda_cost: 0.32
+  lambda_risk: 1.15
+  lambda_time: 0.04
+proposal:
+  type: heuristic
+proposal_interval: 5
+policy_update_interval: 4
+max_hypotheses: 96
+run_baselines: true
+baselines:
+  - RandomSearch
+  - FrozenEvolutionarySearch
+  - CheapProxyGreedy
+  - EqualBudgetHighFidelity
+  - Hyperband
+  - SuccessiveHalving
+  - MultiFidelityBO
+  - SingleFidelityTTTLow
+  - SingleFidelityTTTHigh
+  - ConfirmAllTopK
+  - OracleMultiFidelityController
+evaluation:
+  seeds: [101, 102, 103, 104, 105, 106, 107, 108, 109, 110]
+  held_out_proxy_bias: true
+  confidence_interval: 0.95
+

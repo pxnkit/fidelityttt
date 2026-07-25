@@ -1,0 +1,24 @@
+seed: 23
+domain: symbolic_regression
+steps: 150
+budget:
+  total_cost: 240
+  high_fidelity_evals: 16
+controller:
+  name: fidelityttt
+  lambda_cost: 0.35
+  lambda_risk: 1.0
+  lambda_time: 0.05
+proposal:
+  type: heuristic
+proposal_interval: 7
+policy_update_interval: 5
+max_hypotheses: 42
+run_baselines: true
+baselines:
+  - MultiFidelityBO
+  - Hyperband
+  - CheapProxyGreedy
+  - SingleFidelityTTTLow
+  - SingleFidelityTTTHigh
+

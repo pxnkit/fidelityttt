@@ -1,0 +1,27 @@
+seed: 7
+domain: synthetic
+steps: 80
+budget:
+  total_cost: 200
+  high_fidelity_evals: 15
+controller:
+  name: fidelityttt
+  lambda_cost: 0.4
+  lambda_risk: 1.0
+  lambda_time: 0.05
+proposal:
+  type: heuristic
+proposal_interval: 7
+policy_update_interval: 5
+max_hypotheses: 36
+run_baselines: true
+baselines:
+  - MultiFidelityBO
+  - Hyperband
+  - CheapProxyGreedy
+  - SingleFidelityTTTLow
+  - SingleFidelityTTTHigh
+  - EqualBudgetHighFidelity
+dashboard:
+  refresh_seconds: 1
+
